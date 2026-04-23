@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FAR★TOYZ</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+JP:wght@400;700;900&display=swap');
+
+    :root {
+      --teal: #00e5d4;
+      --pink: #ff2d78;
+      --dark: #0a0a0f;
+      --dark2: #111118;
+      --card-bg: #16161f;
+      --text: #f0f0f0;
+      --muted: #888;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: var(--dark);
+      color: var(--text);
+      font-family: 'Noto Sans JP', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* ── HEADER ── */
+    header {
+      background: var(--dark2);
+      border-bottom: 2px solid var(--teal);
+      padding: 14px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo-svg { width: 54px; height: 54px; }
+
+    .logo-text {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.9rem;
+      letter-spacing: 5px;
+      background: linear-gradient(135deg, var(--teal), var(--pink));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1;
+    }
+
+    .logo-sub {
+      font-size: 0.58rem;
+      letter-spacing: 5px;
+      color: var(--muted);
+      font-weight: 700;
+      font-family: 'Noto Sans JP', sans-serif;
+      -webkit-text-fill-color: var(--muted);
+    }
+
+    nav {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border: 1px solid #2a2a3a;
+      border-radius: 2px;
+      transition: all 0.2s;
+    }
+
+    nav a:hover { color: var(--teal); border-color: var(--teal); background: rgba(0,229,212,0.05); }
+    nav a.cart { color: var(--pink); border-color: var(--pink); }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      min-height: 480px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 80px 20px;
+      background: radial-gradient(ellipse at 25% 60%, rgba(0,229,212,0.13) 0%, transparent 55%),
+                  radial-gradient(ellipse at 75% 30%, rgba(255,45,120,0.13) 0%, transparent 55%),
+                  var(--dark);
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23ffffff07' stroke-width='1'%3E%3Cpath d='M0 20h40M20 0v40'/%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    .hero-inner { position: relative; z-index: 1; }
+
+    .hero-badge {
+      display: inline-block;
+      background: var(--pink);
+      color: white;
+      font-size: 0.62rem;
+      font-weight: 900;
+      letter-spacing: 4px;
+      padding: 4px 14px;
+      border-radius: 1px;
+      margin-bottom: 22px;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(3.5rem, 10vw, 7rem);
+      letter-spacing: 8px;
+      line-height: 0.88;
+      background: linear-gradient(135deg, #fff 0%, var(--teal) 50%, var(--pink) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 22px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 0.82rem;
+      letter-spacing: 3px;
+      margin-bottom: 36px;
+      text-transform: uppercase;
+    }
+
+    .btn-group { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--teal), #00b8a9);
+      color: #000;
+      font-weight: 900;
+      font-size: 0.78rem;
+      letter-spacing: 3px;
+      padding: 14px 34px;
+      border: none;
+      border-radius: 2px;
+      cursor: pointer;
+      text-transform: uppercase;
+      transition: all 0.2s;
+    }
+
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,229,212,0.4); }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--pink);
+      font-weight: 900;
+      font-size: 0.78rem;
+      letter-spacing: 3px;
+      padding: 13px 34px;
+      border: 2px solid var(--pink);
+      border-radius: 2px;
+      cursor: pointer;
+      text-transform: uppercase;
+      transition: all 0.2s;
+    }
+
+    .btn-outline:hover { background: rgba(255,45,120,0.08); transform: translateY(-2px); }
+
+    /* ── TICKER ── */
+    .ticker {
+      background: var(--pink);
+      padding: 8px 0;
+      overflow: hidden;
+      white-space: nowrap;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+    }
+
+    .ticker-inner { display: inline-block; animation: ticker 22s linear infinite; }
+
+    @keyframes ticker {
+      from { transform: translateX(100vw); }
+      to { transform: translateX(-100%); }
+    }
+
+    /* ── SECTIONS ── */
+    section { padding: 60px 24px; max-width: 1100px; margin: 0 auto; }
+
+    .section-label {
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 5px;
+      color: var(--teal);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.6rem;
+      letter-spacing: 4px;
+      margin-bottom: 36px;
+    }
+
+    /* ── PRODUCT GRID ── */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 3px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,0.5); }
+
+    .card-img-wrap {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #0e0e16;
+      transition: transform 0.4s;
+    }
+
+    .card:hover .card-img-wrap { transform: scale(1.04); }
+
+    .card-img-wrap svg {
+      width: 75%;
+      height: 75%;
+    }
+
+    .card-body {
+      padding: 16px 18px 20px;
+      border-top: 1px solid #1e1e2e;
+    }
+
+    .card-tag {
+      font-size: 0.58rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      color: var(--teal);
+      text-transform: uppercase;
+      margin-bottom: 5px;
+    }
+
+    .card-name {
+      font-weight: 900;
+      font-size: 0.95rem;
+      margin-bottom: 5px;
+    }
+
+    .card-desc {
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .card-price {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.4rem;
+      letter-spacing: 2px;
+      color: var(--pink);
+    }
+
+    .card-limited {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 3;
+      background: var(--pink);
+      color: white;
+      font-size: 0.58rem;
+      font-weight: 900;
+      letter-spacing: 2px;
+      padding: 4px 8px;
+    }
+
+    .card-soldout { background: #333; }
+    .card-soldout .card-price { color: var(--muted); }
+
+    /* ── FEATURE STRIP ── */
+    .feature-strip {
+      background: var(--card-bg);
+      border-top: 1px solid #1e1e2e;
+      border-bottom: 1px solid #1e1e2e;
+      padding: 32px 24px;
+      display: flex;
+      justify-content: center;
+      gap: 56px;
+      flex-wrap: wrap;
+    }
+
+    .feature-item { text-align: center; }
+    .feature-item .f-icon { font-size: 1.8rem; margin-bottom: 8px; display: block; }
+    .feature-item .f-title { font-size: 0.72rem; font-weight: 700; letter-spacing: 2px; color: var(--teal); text-transform: uppercase; margin-bottom: 4px; }
+    .feature-item .f-desc { font-size: 0.7rem; color: var(--muted); }
+
+    /* ── NEWS ── */
+    .news-list { display: flex; flex-direction: column; gap: 1px; }
+
+    .news-item {
+      background: var(--card-bg);
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      cursor: pointer;
+      transition: background 0.2s;
+      flex-wrap: wrap;
+    }
+
+    .news-item:hover { background: #1c1c28; }
+
+    .news-date { font-family: 'Bebas Neue', sans-serif; font-size: 1rem; letter-spacing: 2px; color: var(--teal); min-width: 80px; }
+    .news-tag { font-size: 0.58rem; font-weight: 700; letter-spacing: 2px; background: var(--pink); color: white; padding: 3px 8px; min-width: 72px; text-align: center; }
+    .news-title { font-size: 0.84rem; font-weight: 700; }
+
+    /* ── CTA ── */
+    .cta {
+      background: linear-gradient(135deg, rgba(0,229,212,0.08), rgba(255,45,120,0.08));
+      border: 1px solid #2a2a3a;
+      border-radius: 3px;
+      text-align: center;
+      padding: 56px 24px;
+      margin: 0 24px 64px;
+    }
+
+    .cta h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.6rem;
+      letter-spacing: 4px;
+      margin-bottom: 12px;
+      background: linear-gradient(90deg, var(--teal), var(--pink));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .cta p { color: var(--muted); font-size: 0.82rem; letter-spacing: 2px; margin-bottom: 28px; }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid #1e1e2e;
+      background: var(--dark2);
+      padding: 28px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .foot-logo-wrap { display: flex; align-items: center; gap: 10px; }
+    .foot-logo-svg { width: 36px; height: 36px; }
+    .foot-logo-text { font-family: 'Bebas Neue', sans-serif; font-size: 1.3rem; letter-spacing: 4px; background: linear-gradient(135deg, var(--teal), var(--pink)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+
+    footer p { color: #3a3a4a; font-size: 0.7rem; letter-spacing: 2px; }
+
+    .sns { display: flex; gap: 14px; }
+    .sns a { color: var(--muted); text-decoration: none; font-size: 0.7rem; letter-spacing: 2px; font-weight: 700; transition: color 0.2s; }
+    .sns a:hover { color: var(--teal); }
+  </style>
+</head>
+<body>
+
+<!-- ━━ LOGO SVG (reusable) ━━ -->
+<svg style="display:none">
+  <symbol id="farstar-logo" viewBox="0 0 200 200">
+    <!-- sticker outer white ring -->
+    <circle cx="100" cy="100" r="98" fill="#f5f5f5" stroke="#d0d0d0" stroke-width="2"/>
+    <!-- inner dark navy circle -->
+    <circle cx="100" cy="100" r="88" fill="#0e0e28"/>
+
+    <!-- Japanese flag at top -->
+    <circle cx="100" cy="16" r="10" fill="white" stroke="#ccc" stroke-width="1.5"/>
+    <circle cx="100" cy="16" r="5" fill="#bc002d"/>
+
+    <!-- teal/cyan glow offset (drawn slightly offset as drop shadow) -->
+    <path d="M 30,62 C 28,42 46,24 76,24 C 104,24 120,38 122,54 C 124,68 114,78 100,82 C 88,86 78,84 72,92 C 66,100 66,114 56,124 C 48,132 34,130 26,118 C 18,104 20,82 30,62 Z"
+          fill="none" stroke="#00d4e8" stroke-width="6" stroke-linejoin="round" transform="translate(3,3)"/>
+    <path d="M 122,50 C 132,38 152,40 158,56 C 163,70 154,86 140,90 C 130,93 122,88 122,80 Z"
+          fill="none" stroke="#00d4e8" stroke-width="6" stroke-linejoin="round" transform="translate(3,3)"/>
+
+    <!-- フ shape (left large pink blob — bold katakana フ) -->
+    <path d="M 30,62 C 28,42 46,24 76,24 C 104,24 120,38 122,54 C 124,68 114,78 100,82 C 88,86 78,84 72,92 C 66,100 66,114 56,124 C 48,132 34,130 26,118 C 18,104 20,82 30,62 Z"
+          fill="#e0007c"/>
+
+    <!-- ァ shape (right small pink blob — bold katakana ァ) -->
+    <path d="M 122,50 C 132,38 152,40 158,56 C 163,70 154,86 140,90 C 130,93 122,88 122,80 Z"
+          fill="#e0007c"/>
+
+    <!-- white moon/circle upper right (overlapping ァ) -->
+    <circle cx="148" cy="50" r="22" fill="white"/>
+
+    <!-- "Toyz" italic script inside -->
+    <text x="46" y="114" font-family="Georgia,'Times New Roman',serif"
+          font-size="17" font-style="italic" font-weight="bold"
+          fill="white" transform="rotate(-6,72,114)">Toyz</text>
+
+    <!-- FAR★TOYZ bottom text -->
+    <text x="100" y="158" font-family="'Arial Black',Impact,sans-serif"
+          font-size="13" font-weight="900" fill="#e0007c"
+          text-anchor="middle" letter-spacing="2">FAR★TOYZ</text>
+  </symbol>
+</svg>
+
+<!-- ━━ HEADER ━━ -->
+<header>
+  <div class="logo-wrap">
+    <svg class="logo-svg"><use href="#farstar-logo"/></svg>
+    <div>
+      <div class="logo-text">FAR★TOYZ</div>
+      <div class="logo-sub">DESIGNER VINYL TOYS</div>
+    </div>
+  </div>
+  <nav>
+    <a href="#">NEW</a>
+    <a href="#">ITEMS</a>
+    <a href="#">ZOORASSIC</a>
+    <a href="#">EVENT</a>
+    <a href="#">ABOUT</a>
+    <a href="#" class="cart">CART 0</a>
+  </nav>
+</header>
+
+<!-- ━━ HERO ━━ -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">▶ next event — スーフェス 4/26</div>
+    <h1>MONSTERS<br>LIVE HERE</h1>
+    <p>Designer Soft Vinyl Figures — Handcrafted in Japan</p>
+    <div class="btn-group">
+      <button class="btn-primary">SHOP NOW</button>
+      <button class="btn-outline">ZOORASSIC PARK</button>
+    </div>
+  </div>
+</div>
+
+<!-- ━━ TICKER ━━ -->
+<div class="ticker">
+  <span class="ticker-inner">
+    ★ HOBBY ROUND34 K-03 — 2026.5.2 &nbsp;&nbsp;&nbsp; ★ スーパーフェスティバル 4/26 出展 &nbsp;&nbsp;&nbsp; ★ 30体限定 新カラー発売中 &nbsp;&nbsp;&nbsp; ★ ZOORASSIC PARK SERIES &nbsp;&nbsp;&nbsp; ★ ©円谷プロ コラボ アイテム &nbsp;&nbsp;&nbsp; ★ アパレル原宿店 2023閉店後、お人形屋に転職中 &nbsp;&nbsp;&nbsp;
+  </span>
+</div>
+
+<!-- ━━ PRODUCTS ━━ -->
+<section>
+  <div class="section-label">// LATEST DROP</div>
+  <div class="section-title">NEW ITEMS</div>
+  <div class="grid">
+
+    <!-- ブースカ ターコイズ -->
+    <div class="card">
+      <div class="card-limited">HOBBY ROUND34</div>
+      <div class="card-img-wrap" style="background: linear-gradient(160deg,#0a1a20,#061412);">
+        <svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg">
+          <!-- spiky crown -->
+          <polygon points="60,5 52,30 44,8 40,34 30,12 32,38 20,22 26,44" fill="#00e5d4" opacity="0.9"/>
+          <polygon points="60,5 68,30 76,8 80,34 90,12 88,38 100,22 94,44" fill="#00e5d4" opacity="0.9"/>
+          <!-- body -->
+          <ellipse cx="60" cy="95" rx="34" ry="42" fill="#00c9b8"/>
+          <ellipse cx="60" cy="90" rx="30" ry="36" fill="#00e5d4" opacity="0.6"/>
+          <!-- belly -->
+          <ellipse cx="60" cy="102" rx="18" ry="22" fill="#e0fffc" opacity="0.5"/>
+          <!-- eyes -->
+          <circle cx="46" cy="76" r="11" fill="white"/>
+          <circle cx="74" cy="76" r="11" fill="white"/>
+          <circle cx="47" cy="77" r="7" fill="#1a1a2e"/>
+          <circle cx="75" cy="77" r="7" fill="#1a1a2e"/>
+          <circle cx="49" cy="75" r="2.5" fill="white"/>
+          <circle cx="77" cy="75" r="2.5" fill="white"/>
+          <!-- nose -->
+          <ellipse cx="60" cy="90" rx="5" ry="3.5" fill="#ff2d78"/>
+          <!-- mouth smile -->
+          <path d="M50 97 Q60 106 70 97" fill="none" stroke="#0a0a0f" stroke-width="2.5" stroke-linecap="round"/>
+          <!-- arms -->
+          <ellipse cx="26" cy="100" rx="9" ry="14" fill="#00c9b8" transform="rotate(-15,26,100)"/>
+          <ellipse cx="94" cy="100" rx="9" ry="14" fill="#00c9b8" transform="rotate(15,94,100)"/>
+          <!-- tail at bottom -->
+          <path d="M60 132 Q75 142 80 130" fill="none" stroke="#00c9b8" stroke-width="6" stroke-linecap="round"/>
+          <!-- feet -->
+          <ellipse cx="44" cy="132" rx="10" ry="6" fill="#00c9b8"/>
+          <ellipse cx="76" cy="132" rx="10" ry="6" fill="#00c9b8"/>
+        </svg>
+      </div>
+      <div class="card-body">
+        <div class="card-tag">ZOORASSIC PARK × 円谷プロ</div>
+        <div class="card-name">ブースカ 亀ちゃん装着化</div>
+        <div class="card-desc">尻尾可動 / ターコイズver.</div>
+        <div class="card-price">¥9,200</div>
+      </div>
+    </div>
+
+    <!-- スパイク hedgehog green/clear -->
+    <div class="card">
+      <div class="card-limited">LIMITED 30</div>
+      <div class="card-img-wrap" style="background: linear-gradient(160deg,#0d1a0d,#0a1508);">
+        <svg viewBox="0 0 120 130" xmlns="http://www.w3.org/2000/svg">
+          <!-- spikes back -->
+          <polygon points="80,20 74,50 88,30 84,55 96,38 90,60" fill="#4dff91" opacity="0.7"/>
+          <polygon points="90,50 84,75 98,60 92,80" fill="#4dff91" opacity="0.6"/>
+          <!-- body -->
+          <ellipse cx="54" cy="88" rx="38" ry="34" fill="#1a3a1a"/>
+          <ellipse cx="54" cy="86" rx="32" ry="28" fill="#2adf6a" opacity="0.35"/>
+          <!-- face -->
+          <ellipse cx="48" cy="80" rx="26" ry="22" fill="#d4f5dc" opacity="0.9"/>
+          <!-- eyes -->
+          <circle cx="38" cy="74" r="8" fill="#e8d84a"/>
+          <circle cx="58" cy="74" r="8" fill="#e8d84a"/>
+          <circle cx="38" cy="74" r="5" fill="#1a1a00"/>
+          <circle cx="58" cy="74" r="5" fill="#1a1a00"/>
+          <circle cx="39" cy="73" r="1.5" fill="white"/>
+          <circle cx="59" cy="73" r="1.5" fill="white"/>
+          <!-- big lips -->
+          <ellipse cx="48" cy="88" rx="12" ry="8" fill="#ff6699"/>
+          <path d="M38 88 Q48 96 58 88" fill="#cc3366"/>
+          <path d="M38 88 Q48 82 58 88" fill="#ff99bb"/>
+          <!-- nose -->
+          <ellipse cx="48" cy="83" rx="3" ry="2" fill="#cc3366"/>
+          <!-- front spikes top -->
+          <polygon points="30,38 34,62 22,48 28,68" fill="#4dff91" opacity="0.8"/>
+          <polygon points="48,30 50,58 40,42 44,62" fill="#4dff91" opacity="0.7"/>
+          <!-- legs -->
+          <ellipse cx="38" cy="116" rx="9" ry="7" fill="#1a3a1a"/>
+          <ellipse cx="70" cy="116" rx="9" ry="7" fill="#1a3a1a"/>
+        </svg>
+      </div>
+      <div class="card-body">
+        <div class="card-tag">HOBBY ROUND34</div>
+        <div class="card-name">スパイクモンスター グリーンクリア</div>
+        <div class="card-desc">2026.5.2 / K-03</div>
+        <div class="card-price">¥8,800</div>
+      </div>
+    </div>
+
+    <!-- 貝上げ2 ターコイズ (plant pot creature) -->
+    <div class="card">
+      <div class="card-limited">LIMITED 30</div>
+      <div class="card-img-wrap" style="background: linear-gradient(160deg,#08141a,#0a1020);">
+        <svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg">
+          <!-- pot/base body -->
+          <ellipse cx="60" cy="110" rx="36" ry="22" fill="#005f70"/>
+          <rect x="24" y="90" width="72" height="22" fill="#006880" rx="4"/>
+          <!-- main round body on top -->
+          <ellipse cx="60" cy="78" rx="34" ry="36" fill="#00aec0"/>
+          <ellipse cx="60" cy="74" rx="28" ry="28" fill="#00e5d4" opacity="0.4"/>
+          <!-- top spikes hat shape -->
+          <ellipse cx="60" cy="46" rx="20" ry="12" fill="#004d5a"/>
+          <polygon points="60,14 52,42 68,42" fill="#00c9d8"/>
+          <polygon points="46,20 40,44 54,40" fill="#00aec0"/>
+          <polygon points="74,20 80,44 66,40" fill="#00aec0"/>
+          <!-- eyes angry -->
+          <ellipse cx="46" cy="72" rx="10" ry="11" fill="white"/>
+          <ellipse cx="74" cy="72" rx="10" ry="11" fill="white"/>
+          <circle cx="46" cy="74" r="7" fill="#1a1a2e"/>
+          <circle cx="74" cy="74" r="7" fill="#1a1a2e"/>
+          <circle cx="48" cy="72" r="2" fill="white"/>
+          <circle cx="76" cy="72" r="2" fill="white"/>
+          <!-- angry brows -->
+          <path d="M36 62 Q46 58 54 63" fill="none" stroke="#003a47" stroke-width="3" stroke-linecap="round"/>
+          <path d="M84 62 Q74 58 66 63" fill="none" stroke="#003a47" stroke-width="3" stroke-linecap="round"/>
+          <!-- mouth open teeth -->
+          <path d="M44 88 Q60 98 76 88" fill="#003a47"/>
+          <rect x="50" y="88" width="6" height="6" fill="white" rx="1"/>
+          <rect x="58" y="88" width="6" height="6" fill="white" rx="1"/>
+          <rect x="66" y="88" width="5" height="5" fill="white" rx="1"/>
+          <!-- arms small -->
+          <ellipse cx="22" cy="85" rx="8" ry="10" fill="#00aec0" transform="rotate(20,22,85)"/>
+          <ellipse cx="98" cy="85" rx="8" ry="10" fill="#00aec0" transform="rotate(-20,98,85)"/>
+        </svg>
+      </div>
+      <div class="card-body">
+        <div class="card-tag">ZOORASSIC PARK</div>
+        <div class="card-name">貝上げ2 ターコイズver.</div>
+        <div class="card-desc">ソフビ 30体限定</div>
+        <div class="card-price">¥8,800</div>
+      </div>
+    </div>
+
+    <!-- Orange clear monster -->
+    <div class="card">
+      <div class="card-img-wrap" style="background: linear-gradient(160deg,#1a0e00,#1a0800);">
+        <svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg">
+          <!-- body transparent amber -->
+          <ellipse cx="60" cy="88" rx="32" ry="44" fill="#c47a00" opacity="0.5"/>
+          <ellipse cx="60" cy="84" rx="26" ry="36" fill="#ffaa00" opacity="0.35"/>
+          <!-- inner creature visible through clear -->
+          <ellipse cx="60" cy="86" rx="18" ry="24" fill="#4a8a60" opacity="0.6"/>
+          <!-- head fur/mane top -->
+          <ellipse cx="60" cy="50" rx="28" ry="20" fill="#7a4a00" opacity="0.7"/>
+          <ellipse cx="60" cy="46" rx="22" ry="16" fill="#aa6600" opacity="0.6"/>
+          <!-- eyes glowing red -->
+          <circle cx="46" cy="58" r="9" fill="#ff0000" opacity="0.8"/>
+          <circle cx="74" cy="58" r="9" fill="#ff0000" opacity="0.8"/>
+          <circle cx="46" cy="58" r="5" fill="#660000"/>
+          <circle cx="74" cy="58" r="5" fill="#660000"/>
+          <circle cx="47" cy="56" r="2" fill="#ff6666" opacity="0.8"/>
+          <circle cx="75" cy="56" r="2" fill="#ff6666" opacity="0.8"/>
+          <!-- mouth open fang -->
+          <path d="M44 74 Q60 86 76 74" fill="#330000" opacity="0.8"/>
+          <polygon points="50,74 54,84 58,74" fill="white" opacity="0.9"/>
+          <polygon points="66,74 70,84 74,74" fill="white" opacity="0.9"/>
+          <!-- arms -->
+          <ellipse cx="24" cy="90" rx="8" ry="16" fill="#c47a00" opacity="0.5" transform="rotate(10,24,90)"/>
+          <ellipse cx="96" cy="90" rx="8" ry="16" fill="#c47a00" opacity="0.5" transform="rotate(-10,96,90)"/>
+          <!-- claws -->
+          <path d="M16 104 L12 112 M20 106 L18 114 M24 107 L23 115" stroke="#ffaa00" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+          <path d="M104 104 L108 112 M100 106 L102 114 M96 107 L97 115" stroke="#ffaa00" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+          <!-- legs -->
+          <ellipse cx="44" cy="126" rx="10" ry="8" fill="#c47a00" opacity="0.5"/>
+          <ellipse cx="76" cy="126" rx="10" ry="8" fill="#c47a00" opacity="0.5"/>
+        </svg>
+      </div>
+      <div class="card-body">
+        <div class="card-tag">ZOORASSIC PARK</div>
+        <div class="card-name">クリアモンスター アンバー</div>
+        <div class="card-desc">ソフビ / クリアカラー</div>
+        <div class="card-price">¥7,700</div>
+      </div>
+    </div>
+
+    <!-- Teal turtle -->
+    <div class="card">
+      <div class="card-img-wrap" style="background: linear-gradient(160deg,#0a1020,#f0c0d0);">
+        <svg viewBox="0 0 160 100" xmlns="http://www.w3.org/2000/svg">
+          <!-- shell -->
+          <ellipse cx="80" cy="54" rx="52" ry="36" fill="#00aec0"/>
+          <ellipse cx="80" cy="50" rx="44" ry="28" fill="#00c9d8" opacity="0.7"/>
+          <!-- shell pattern -->
+          <ellipse cx="80" cy="48" rx="18" ry="14" fill="#007a8a" opacity="0.5"/>
+          <ellipse cx="56" cy="44" rx="10" ry="8" fill="#007a8a" opacity="0.4"/>
+          <ellipse cx="104" cy="44" rx="10" ry="8" fill="#007a8a" opacity="0.4"/>
+          <ellipse cx="64" cy="62" rx="10" ry="8" fill="#007a8a" opacity="0.4"/>
+          <ellipse cx="96" cy="62" rx="10" ry="8" fill="#007a8a" opacity="0.4"/>
+          <!-- head -->
+          <ellipse cx="120" cy="44" rx="18" ry="14" fill="#00d4c4"/>
+          <!-- eyes cute -->
+          <circle cx="124" cy="38" r="5" fill="white"/>
+          <circle cx="124" cy="38" r="3" fill="#1a1a2e"/>
+          <circle cx="125" cy="37" r="1" fill="white"/>
+          <!-- smile -->
+          <path d="M112 48 Q120 55 128 48" fill="none" stroke="#007a8a" stroke-width="2" stroke-linecap="round"/>
+          <!-- legs -->
+          <ellipse cx="38" cy="58" rx="12" ry="8" fill="#00aec0" transform="rotate(-20,38,58)"/>
+          <ellipse cx="44" cy="76" rx="12" ry="8" fill="#00aec0" transform="rotate(20,44,76)"/>
+          <ellipse cx="118" cy="76" rx="12" ry="8" fill="#00aec0" transform="rotate(-20,118,76)"/>
+          <!-- tail -->
+          <path d="M32 54 Q16 50 14 44" fill="none" stroke="#00aec0" stroke-width="7" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="card-body">
+        <div class="card-tag">ZOORASSIC PARK</div>
+        <div class="card-name">タートル ターコイズ</div>
+        <div class="card-desc">ソフビ / 数量限定</div>
+        <div class="card-price">¥6,600</div>
+      </div>
+    </div>
+
+    <!-- みねこ -->
+    <div class="card">
+      <div class="card-img-wrap" style="background: linear-gradient(160deg,#100a14,#140014);">
+        <svg viewBox="0 0 120 130" xmlns="http://www.w3.org/2000/svg">
+          <!-- ears -->
+          <polygon points="34,24 28,52 48,46" fill="#ff2d78"/>
+          <polygon points="86,24 92,52 72,46" fill="#ff2d78"/>
+          <polygon points="36,28 32,48 46,44" fill="#ff99bb" opacity="0.7"/>
+          <polygon points="84,28 88,48 74,44" fill="#ff99bb" opacity="0.7"/>
+          <!-- head -->
+          <ellipse cx="60" cy="72" rx="38" ry="36" fill="#e8e0f0"/>
+          <!-- face glow -->
+          <ellipse cx="60" cy="68" rx="28" ry="22" fill="white" opacity="0.4"/>
+          <!-- eyes cat slit -->
+          <ellipse cx="44" cy="66" rx="10" ry="12" fill="#ff2d78"/>
+          <ellipse cx="76" cy="66" rx="10" ry="12" fill="#ff2d78"/>
+          <ellipse cx="44" cy="66" rx="3" ry="10" fill="#1a1a1a"/>
+          <ellipse cx="76" cy="66" rx="3" ry="10" fill="#1a1a1a"/>
+          <circle cx="44" cy="62" r="2" fill="white" opacity="0.8"/>
+          <circle cx="76" cy="62" r="2" fill="white" opacity="0.8"/>
+          <!-- nose + mouth -->
+          <polygon points="60,78 56,82 64,82" fill="#ff6699"/>
+          <path d="M52 84 Q60 90 68 84" fill="none" stroke="#cc3366" stroke-width="2" stroke-linecap="round"/>
+          <path d="M56 84 L52 88 M64 84 L68 88" stroke="#cc3366" stroke-width="1.5" stroke-linecap="round"/>
+          <!-- whiskers -->
+          <line x1="22" y1="78" x2="50" y2="80" stroke="#aaa" stroke-width="1.2" opacity="0.7"/>
+          <line x1="22" y1="83" x2="50" y2="83" stroke="#aaa" stroke-width="1.2" opacity="0.7"/>
+          <line x1="70" y1="80" x2="98" y2="78" stroke="#aaa" stroke-width="1.2" opacity="0.7"/>
+          <line x1="70" y1="83" x2="98" y2="83" stroke="#aaa" stroke-width="1.2" opacity="0.7"/>
+          <!-- body -->
+          <ellipse cx="60" cy="112" rx="26" ry="18" fill="#d0c8e8"/>
+          <!-- paws -->
+          <ellipse cx="42" cy="124" rx="10" ry="6" fill="#d0c8e8"/>
+          <ellipse cx="78" cy="124" rx="10" ry="6" fill="#d0c8e8"/>
+          <!-- tail -->
+          <path d="M82 118 Q100 108 102 94 Q104 82 96 78" fill="none" stroke="#d0c8e8" stroke-width="7" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="card-body">
+        <div class="card-tag">みねこ SERIES</div>
+        <div class="card-name">みねこ ピンクアイver.</div>
+        <div class="card-desc">ソフビ ネコフィギュア</div>
+        <div class="card-price">¥5,500</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ━━ FEATURE STRIP ━━ -->
+<div class="feature-strip">
+  <div class="feature-item">
+    <span class="f-icon">🎨</span>
+    <div class="f-title">HANDPAINTED</div>
+    <div class="f-desc">一体一体手作業で塗装</div>
+  </div>
+  <div class="feature-item">
+    <span class="f-icon">📦</span>
+    <div class="f-title">LIMITED EDITION</div>
+    <div class="f-desc">少量限定生産のみ</div>
+  </div>
+  <div class="feature-item">
+    <span class="f-icon">🇯🇵</span>
+    <div class="f-title">MADE IN JAPAN</div>
+    <div class="f-desc">国内職人による製造</div>
+  </div>
+  <div class="feature-item">
+    <span class="f-icon">🚀</span>
+    <div class="f-title">WORLDWIDE SHIP</div>
+    <div class="f-desc">海外発送対応</div>
+  </div>
+</div>
+
+<!-- ━━ NEWS ━━ -->
+<section>
+  <div class="section-label">// LATEST</div>
+  <div class="section-title">NEWS</div>
+  <div class="news-list">
+    <div class="news-item">
+      <span class="news-date">2026.05.02</span>
+      <span class="news-tag">EVENT</span>
+      <span class="news-title">HOBBY ROUND34 K-03 ブース出展 — 新作4種を先行販売</span>
+    </div>
+    <div class="news-item">
+      <span class="news-date">2026.04.26</span>
+      <span class="news-tag">EVENT</span>
+      <span class="news-title">スーパーフェスティバル 出展 — ブース詳細はInstagramにて</span>
+    </div>
+    <div class="news-item">
+      <span class="news-date">2026.04.15</span>
+      <span class="news-tag">NEW ITEM</span>
+      <span class="news-title">ブースカ 亀ちゃん装着化フィギュア 受注開始</span>
+    </div>
+    <div class="news-item">
+      <span class="news-date">2026.02.08</span>
+      <span class="news-tag">EVENT</span>
+      <span class="news-title">ワンダーフェスティバル2026 卓 3-10-2 出展レポート</span>
+    </div>
+    <div class="news-item">
+      <span class="news-date">2026.01.20</span>
+      <span class="news-tag">COLLAB</span>
+      <span class="news-title">クリア戦隊ニャレンジャー 全5色ラインナップ公開 ©円谷プロ</span>
+    </div>
+  </div>
+</section>
+
+<!-- ━━ CTA ━━ -->
+<div class="cta">
+  <h2>FOLLOW US<br>ON INSTAGRAM</h2>
+  <p>@FARSTAR_TOYZ — 最新情報・制作過程はインスタグラムで</p>
+  <button class="btn-primary">@farstar_toyz</button>
+</div>
+
+<!-- ━━ FOOTER ━━ -->
+<footer>
+  <div class="foot-logo-wrap">
+    <svg class="foot-logo-svg"><use href="#farstar-logo"/></svg>
+    <div class="foot-logo-text">FAR★TOYZ</div>
+  </div>
+  <p>© 2026 FAR★TOYZ. ALL RIGHTS RESERVED.</p>
+  <div class="sns">
+    <a href="#">INSTAGRAM</a>
+    <a href="#">BOOTH</a>
+    <a href="#">CONTACT</a>
+  </div>
+</footer>
+
+</body>
+</html>
