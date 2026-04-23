@@ -8,19 +8,21 @@
     @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+JP:wght@400;700;900&display=swap');
 
     :root {
-      --teal: #00e5d4;
+      --yellow: #ffd600;
+      --yellow2: #ffaa00;
       --pink: #ff2d78;
-      --dark: #0a0a0f;
-      --dark2: #111118;
-      --card-bg: #16161f;
-      --text: #f0f0f0;
+      --bg: #ffffff;
+      --bg2: #f7f7f2;
+      --card-bg: #ffffff;
+      --border: #e8e8e0;
+      --text: #1a1a1a;
       --muted: #888;
     }
 
     * { margin: 0; padding: 0; box-sizing: border-box; }
 
     body {
-      background: var(--dark);
+      background: var(--bg);
       color: var(--text);
       font-family: 'Noto Sans JP', sans-serif;
       overflow-x: hidden;
@@ -28,14 +30,15 @@
 
     /* ── HEADER ── */
     header {
-      background: var(--dark2);
-      border-bottom: 2px solid var(--teal);
+      background: #fff;
+      border-bottom: 3px solid var(--yellow);
       padding: 14px 40px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 12px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
     }
 
     .logo-wrap {
@@ -50,10 +53,7 @@
       font-family: 'Bebas Neue', sans-serif;
       font-size: 1.9rem;
       letter-spacing: 5px;
-      background: linear-gradient(135deg, var(--teal), var(--pink));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
+      color: var(--pink);
       line-height: 1;
     }
 
@@ -63,7 +63,6 @@
       color: var(--muted);
       font-weight: 700;
       font-family: 'Noto Sans JP', sans-serif;
-      -webkit-text-fill-color: var(--muted);
     }
 
     nav {
@@ -74,19 +73,20 @@
 
     nav a {
       text-decoration: none;
-      color: var(--muted);
+      color: var(--text);
       font-size: 0.75rem;
       font-weight: 700;
       letter-spacing: 2px;
       text-transform: uppercase;
       padding: 6px 14px;
-      border: 1px solid #2a2a3a;
+      border: 1.5px solid var(--border);
       border-radius: 2px;
       transition: all 0.2s;
     }
 
-    nav a:hover { color: var(--teal); border-color: var(--teal); background: rgba(0,229,212,0.05); }
+    nav a:hover { color: #000; border-color: var(--yellow); background: var(--yellow); }
     nav a.cart { color: var(--pink); border-color: var(--pink); }
+    nav a.cart:hover { background: var(--pink); color: white; }
 
     /* ── HERO ── */
     .hero {
@@ -98,24 +98,22 @@
       justify-content: center;
       text-align: center;
       padding: 80px 20px;
-      background: radial-gradient(ellipse at 25% 60%, rgba(0,229,212,0.13) 0%, transparent 55%),
-                  radial-gradient(ellipse at 75% 30%, rgba(255,45,120,0.13) 0%, transparent 55%),
-                  var(--dark);
+      background: linear-gradient(160deg, #fffde7 0%, #fff9f0 40%, #fff0f5 100%);
     }
 
     .hero::before {
       content: '';
       position: absolute;
       inset: 0;
-      background: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23ffffff07' stroke-width='1'%3E%3Cpath d='M0 20h40M20 0v40'/%3E%3C/g%3E%3C/svg%3E");
+      background: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23ffd60020' stroke-width='1'%3E%3Cpath d='M0 20h40M20 0v40'/%3E%3C/g%3E%3C/svg%3E");
     }
 
     .hero-inner { position: relative; z-index: 1; }
 
     .hero-badge {
       display: inline-block;
-      background: var(--pink);
-      color: white;
+      background: var(--yellow);
+      color: #1a1a1a;
       font-size: 0.62rem;
       font-weight: 900;
       letter-spacing: 4px;
@@ -130,12 +128,11 @@
       font-size: clamp(3.5rem, 10vw, 7rem);
       letter-spacing: 8px;
       line-height: 0.88;
-      background: linear-gradient(135deg, #fff 0%, var(--teal) 50%, var(--pink) 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
+      color: var(--text);
       margin-bottom: 22px;
     }
+
+    .hero h1 span { color: var(--pink); }
 
     .hero p {
       color: var(--muted);
@@ -148,8 +145,8 @@
     .btn-group { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
 
     .btn-primary {
-      background: linear-gradient(135deg, var(--teal), #00b8a9);
-      color: #000;
+      background: var(--yellow);
+      color: #1a1a1a;
       font-weight: 900;
       font-size: 0.78rem;
       letter-spacing: 3px;
@@ -159,9 +156,10 @@
       cursor: pointer;
       text-transform: uppercase;
       transition: all 0.2s;
+      box-shadow: 0 4px 16px rgba(255,214,0,0.4);
     }
 
-    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,229,212,0.4); }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(255,214,0,0.5); background: var(--yellow2); }
 
     .btn-outline {
       background: transparent;
@@ -177,11 +175,12 @@
       transition: all 0.2s;
     }
 
-    .btn-outline:hover { background: rgba(255,45,120,0.08); transform: translateY(-2px); }
+    .btn-outline:hover { background: var(--pink); color: white; transform: translateY(-2px); }
 
     /* ── TICKER ── */
     .ticker {
-      background: var(--pink);
+      background: var(--yellow);
+      color: #1a1a1a;
       padding: 8px 0;
       overflow: hidden;
       white-space: nowrap;
@@ -204,7 +203,7 @@
       font-size: 0.62rem;
       font-weight: 700;
       letter-spacing: 5px;
-      color: var(--teal);
+      color: var(--pink);
       text-transform: uppercase;
       margin-bottom: 8px;
     }
@@ -214,24 +213,27 @@
       font-size: 2.6rem;
       letter-spacing: 4px;
       margin-bottom: 36px;
+      color: var(--text);
     }
 
     /* ── PRODUCT GRID ── */
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-      gap: 3px;
+      gap: 16px;
     }
 
     .card {
       background: var(--card-bg);
+      border: 1.5px solid var(--border);
       position: relative;
       overflow: hidden;
       cursor: pointer;
       transition: all 0.3s;
+      border-radius: 4px;
     }
 
-    .card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,0.5); }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,0.1); border-color: var(--yellow); }
 
     .card-img-wrap {
       width: 100%;
@@ -240,7 +242,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      background: #0e0e16;
+      background: var(--bg2);
       transition: transform 0.4s;
     }
 
@@ -253,14 +255,14 @@
 
     .card-body {
       padding: 16px 18px 20px;
-      border-top: 1px solid #1e1e2e;
+      border-top: 1.5px solid var(--border);
     }
 
     .card-tag {
       font-size: 0.58rem;
       font-weight: 700;
       letter-spacing: 3px;
-      color: var(--teal);
+      color: var(--pink);
       text-transform: uppercase;
       margin-bottom: 5px;
     }
@@ -269,6 +271,7 @@
       font-weight: 900;
       font-size: 0.95rem;
       margin-bottom: 5px;
+      color: var(--text);
     }
 
     .card-desc {
@@ -289,22 +292,22 @@
       top: 12px;
       right: 12px;
       z-index: 3;
-      background: var(--pink);
-      color: white;
+      background: var(--yellow);
+      color: #1a1a1a;
       font-size: 0.58rem;
       font-weight: 900;
       letter-spacing: 2px;
       padding: 4px 8px;
+      border-radius: 2px;
     }
 
-    .card-soldout { background: #333; }
     .card-soldout .card-price { color: var(--muted); }
 
     /* ── FEATURE STRIP ── */
     .feature-strip {
-      background: var(--card-bg);
-      border-top: 1px solid #1e1e2e;
-      border-bottom: 1px solid #1e1e2e;
+      background: var(--yellow);
+      border-top: 1px solid var(--yellow2);
+      border-bottom: 1px solid var(--yellow2);
       padding: 32px 24px;
       display: flex;
       justify-content: center;
@@ -314,34 +317,36 @@
 
     .feature-item { text-align: center; }
     .feature-item .f-icon { font-size: 1.8rem; margin-bottom: 8px; display: block; }
-    .feature-item .f-title { font-size: 0.72rem; font-weight: 700; letter-spacing: 2px; color: var(--teal); text-transform: uppercase; margin-bottom: 4px; }
-    .feature-item .f-desc { font-size: 0.7rem; color: var(--muted); }
+    .feature-item .f-title { font-size: 0.72rem; font-weight: 700; letter-spacing: 2px; color: #1a1a1a; text-transform: uppercase; margin-bottom: 4px; }
+    .feature-item .f-desc { font-size: 0.7rem; color: #555; }
 
     /* ── NEWS ── */
-    .news-list { display: flex; flex-direction: column; gap: 1px; }
+    .news-list { display: flex; flex-direction: column; gap: 2px; }
 
     .news-item {
-      background: var(--card-bg);
+      background: #fff;
+      border: 1.5px solid var(--border);
       padding: 18px 24px;
       display: flex;
       align-items: center;
       gap: 20px;
       cursor: pointer;
-      transition: background 0.2s;
+      transition: all 0.2s;
       flex-wrap: wrap;
+      border-radius: 3px;
     }
 
-    .news-item:hover { background: #1c1c28; }
+    .news-item:hover { background: #fffde7; border-color: var(--yellow); }
 
-    .news-date { font-family: 'Bebas Neue', sans-serif; font-size: 1rem; letter-spacing: 2px; color: var(--teal); min-width: 80px; }
-    .news-tag { font-size: 0.58rem; font-weight: 700; letter-spacing: 2px; background: var(--pink); color: white; padding: 3px 8px; min-width: 72px; text-align: center; }
-    .news-title { font-size: 0.84rem; font-weight: 700; }
+    .news-date { font-family: 'Bebas Neue', sans-serif; font-size: 1rem; letter-spacing: 2px; color: var(--muted); min-width: 80px; }
+    .news-tag { font-size: 0.58rem; font-weight: 700; letter-spacing: 2px; background: var(--pink); color: white; padding: 3px 8px; min-width: 72px; text-align: center; border-radius: 2px; }
+    .news-title { font-size: 0.84rem; font-weight: 700; color: var(--text); }
 
     /* ── CTA ── */
     .cta {
-      background: linear-gradient(135deg, rgba(0,229,212,0.08), rgba(255,45,120,0.08));
-      border: 1px solid #2a2a3a;
-      border-radius: 3px;
+      background: linear-gradient(135deg, #fffde7, #fff0f5);
+      border: 2px solid var(--yellow);
+      border-radius: 6px;
       text-align: center;
       padding: 56px 24px;
       margin: 0 24px 64px;
@@ -352,18 +357,15 @@
       font-size: 2.6rem;
       letter-spacing: 4px;
       margin-bottom: 12px;
-      background: linear-gradient(90deg, var(--teal), var(--pink));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
+      color: var(--text);
     }
 
     .cta p { color: var(--muted); font-size: 0.82rem; letter-spacing: 2px; margin-bottom: 28px; }
 
     /* ── FOOTER ── */
     footer {
-      border-top: 1px solid #1e1e2e;
-      background: var(--dark2);
+      border-top: 3px solid var(--yellow);
+      background: #1a1a1a;
       padding: 28px 40px;
       display: flex;
       justify-content: space-between;
@@ -374,13 +376,13 @@
 
     .foot-logo-wrap { display: flex; align-items: center; gap: 10px; }
     .foot-logo-svg { width: 36px; height: 36px; }
-    .foot-logo-text { font-family: 'Bebas Neue', sans-serif; font-size: 1.3rem; letter-spacing: 4px; background: linear-gradient(135deg, var(--teal), var(--pink)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .foot-logo-text { font-family: 'Bebas Neue', sans-serif; font-size: 1.3rem; letter-spacing: 4px; color: var(--yellow); }
 
-    footer p { color: #3a3a4a; font-size: 0.7rem; letter-spacing: 2px; }
+    footer p { color: #555; font-size: 0.7rem; letter-spacing: 2px; }
 
     .sns { display: flex; gap: 14px; }
-    .sns a { color: var(--muted); text-decoration: none; font-size: 0.7rem; letter-spacing: 2px; font-weight: 700; transition: color 0.2s; }
-    .sns a:hover { color: var(--teal); }
+    .sns a { color: #888; text-decoration: none; font-size: 0.7rem; letter-spacing: 2px; font-weight: 700; transition: color 0.2s; }
+    .sns a:hover { color: var(--yellow); }
   </style>
 </head>
 <body>
@@ -449,7 +451,7 @@
 <div class="hero">
   <div class="hero-inner">
     <div class="hero-badge">▶ next event — スーフェス 4/26</div>
-    <h1>MONSTERS<br>LIVE HERE</h1>
+    <h1>MONSTERS<br><span>LIVE HERE</span></h1>
     <p>Designer Soft Vinyl Figures — Handcrafted in Japan</p>
     <div class="btn-group">
       <button class="btn-primary">SHOP NOW</button>
@@ -474,7 +476,7 @@
     <!-- ブースカ ターコイズ -->
     <div class="card">
       <div class="card-limited">HOBBY ROUND34</div>
-      <div class="card-img-wrap" style="background: linear-gradient(160deg,#0a1a20,#061412);">
+      <div class="card-img-wrap" style="background: linear-gradient(160deg,#e0f7f5,#f0fffe);">
         <svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg">
           <!-- spiky crown -->
           <polygon points="60,5 52,30 44,8 40,34 30,12 32,38 20,22 26,44" fill="#00e5d4" opacity="0.9"/>
@@ -516,7 +518,7 @@
     <!-- スパイク hedgehog green/clear -->
     <div class="card">
       <div class="card-limited">LIMITED 30</div>
-      <div class="card-img-wrap" style="background: linear-gradient(160deg,#0d1a0d,#0a1508);">
+      <div class="card-img-wrap" style="background: linear-gradient(160deg,#e8f5e9,#f5fff5);">
         <svg viewBox="0 0 120 130" xmlns="http://www.w3.org/2000/svg">
           <!-- spikes back -->
           <polygon points="80,20 74,50 88,30 84,55 96,38 90,60" fill="#4dff91" opacity="0.7"/>
@@ -558,7 +560,7 @@
     <!-- 貝上げ2 ターコイズ (plant pot creature) -->
     <div class="card">
       <div class="card-limited">LIMITED 30</div>
-      <div class="card-img-wrap" style="background: linear-gradient(160deg,#08141a,#0a1020);">
+      <div class="card-img-wrap" style="background: linear-gradient(160deg,#e0f4ff,#f0f8ff);">
         <svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg">
           <!-- pot/base body -->
           <ellipse cx="60" cy="110" rx="36" ry="22" fill="#005f70"/>
@@ -601,7 +603,7 @@
 
     <!-- Orange clear monster -->
     <div class="card">
-      <div class="card-img-wrap" style="background: linear-gradient(160deg,#1a0e00,#1a0800);">
+      <div class="card-img-wrap" style="background: linear-gradient(160deg,#fff8e1,#fff3e0);">
         <svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg">
           <!-- body transparent amber -->
           <ellipse cx="60" cy="88" rx="32" ry="44" fill="#c47a00" opacity="0.5"/>
@@ -643,7 +645,7 @@
 
     <!-- Teal turtle -->
     <div class="card">
-      <div class="card-img-wrap" style="background: linear-gradient(160deg,#0a1020,#f0c0d0);">
+      <div class="card-img-wrap" style="background: linear-gradient(160deg,#fce4ec,#fff0f5);">
         <svg viewBox="0 0 160 100" xmlns="http://www.w3.org/2000/svg">
           <!-- shell -->
           <ellipse cx="80" cy="54" rx="52" ry="36" fill="#00aec0"/>
@@ -680,7 +682,7 @@
 
     <!-- みねこ -->
     <div class="card">
-      <div class="card-img-wrap" style="background: linear-gradient(160deg,#100a14,#140014);">
+      <div class="card-img-wrap" style="background: linear-gradient(160deg,#f3e5f5,#fdf0ff);">
         <svg viewBox="0 0 120 130" xmlns="http://www.w3.org/2000/svg">
           <!-- ears -->
           <polygon points="34,24 28,52 48,46" fill="#ff2d78"/>
